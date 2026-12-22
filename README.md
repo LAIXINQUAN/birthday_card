@@ -15,6 +15,16 @@ https://laixinquan.github.io/birthday_card/dongzhi/
 - 右上角太阳/月亮滑块一键切换深浅色（与 laixinquan.github.io 共用 localStorage 的 `hst-theme`）
 - 常年飘雪 canvas、星尘拖尾、移动端适配
 
+## 新春贺卡（xinchun/）
+https://laixinquan.github.io/birthday_card/xinchun/
+
+面向所有人的新春祝福页（不绑定任何名字，不加 `#名字` 参数）：
+- 红火夜景横幅（烟花、春/福灯笼、屋檐、梅枝，2027.02.06 丁未羊年）
+- 点亮花灯：八盏灯笼一字一福（新·春·大·吉·万·事·如·意），点一盏亮一盏，八盏全亮放烟花
+- 「点亮新春」：Web Audio 合成原创五声音阶《新春》（扬琴/古筝 + 堂鼓 + 锣），飘落 🧧🏮🧨 与放飞孔明灯祝福
+- 右上角太阳/月亮滑块一键切换深浅色（与 laixinquan.github.io 共用 localStorage 的 `hst-theme`）
+- 金粉 canvas、星屑拖尾、移动端适配
+
 ## 定制祝福对象的名字
 在链接后加 `#名字` 或 `?name=名字`：
 - https://laixinquan.github.io/birthday_card/#小明
