@@ -1,0 +1,389 @@
+/* ===== Design tokens：QB Mail 新春版配色 ===== */
+:root{
+  --space-xs:4px; --space-sm:8px; --space-md:16px;
+  --space-lg:32px; --space-xl:45px;
+  --color-primary:#d92b25;        /* 中国红 */
+  --color-gold:#f3b63f;
+  --color-text-body:#3b2823;
+  --color-text-soft:#a08279;
+  --color-bg-page:#fbe9e3;
+  --color-card:#fffdf9;
+  --color-line:#f3ddd2;
+  --color-string:#c0392b;
+  --color-branch:#5a1a1c;
+  --color-snow-line:#f3b63f;
+  --lamp-off-body:#f4d9cf;
+  --lamp-off-line:#e0b2a5;
+  --lamp-off-word:#c99c8c;
+  --lamp-off-cap:#cfa97a;
+  --lamp-off-rib:#e6c0b6;
+  --font-body:'Lucida Grande','Verdana','Microsoft YaHei',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;
+  font-family:var(--font-body);
+  font-size:14px;
+  color:var(--color-text-body);
+  background:
+    radial-gradient(900px 420px at 50% -120px,#fff8f0 0%,rgba(255,248,240,0) 70%),
+    var(--color-bg-page);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow-x:hidden;
+  padding:24px 0 18px;
+}
+
+/* ===== 主卡片 ===== */
+.card{
+  width:min(94vw,600px);
+  background:var(--color-card);
+  border-radius:10px;
+  box-shadow:0 12px 36px rgba(190,70,40,.22);
+  overflow:hidden;
+  animation:cardIn .8s ease;
+}
+@keyframes cardIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+
+/* ===== 顶部横幅 ===== */
+.banner{position:relative;text-align:center;background:#3d0a12;line-height:0}
+.banner-art{width:100%;height:auto;display:block}
+
+/* ===== 内容区 ===== */
+.content{padding:var(--space-sm) 4% var(--space-lg)}
+.content h2{margin:var(--space-xs) 2%;font-size:14px;font-weight:normal}
+.content p{
+  margin:0 2%;line-height:1.8;text-align:justify;
+  font-size:14px;color:var(--color-text-body);
+}
+
+/* ===== 按钮 ===== */
+.btn{
+  display:block;margin:22px auto 28px;
+  background-color:var(--color-primary);
+  border-radius:4px;color:#fff;
+  height:35px;line-height:35px;
+  font-size:15px;text-align:center;
+  text-decoration:none;cursor:pointer;
+  max-width:150px;width:150px;
+  transition:filter .2s,transform .15s;
+  border:none;user-select:none;
+  letter-spacing:.08em;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+
+/* ===== 点亮花灯：八盏灯笼，一字一福 ===== */
+.lamps{
+  margin:20px 2% 4px;
+  padding:14px 12px 12px;
+  border:1px solid var(--color-line);
+  border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,244,232,.75),rgba(255,253,249,0));
+  transition:background .4s ease;
+}
+.lamps.on-all{background:linear-gradient(180deg,rgba(255,233,206,.85),rgba(255,250,243,0))}
+.lamps-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+.lamps-title{font-size:14px;font-weight:bold;color:var(--color-text-body);letter-spacing:.12em}
+.lamps-count{font-size:12px;color:var(--color-text-soft);letter-spacing:.04em}
+.lamps-desc{margin:6px 4px 2px !important;font-size:12px !important;line-height:1.7 !important;color:var(--color-text-soft) !important;text-align:left !important}
+.lamps-scene{
+  position:relative;
+  width:100%;max-width:400px;margin:2px auto 0;
+  aspect-ratio:320/170;
+}
+.lamps-scene .lamp-string{
+  position:absolute;inset:0;width:100%;height:100%;
+  color:var(--color-string);
+  pointer-events:none;
+}
+.lamp{
+  position:absolute;
+  width:15%;aspect-ratio:48/76;
+  transform:translateX(-50%);
+  border:none;background:none;padding:0;
+  cursor:pointer;pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.lamp svg{display:block;width:100%;height:100%;overflow:visible}
+.lamp .lb-str{stroke:var(--color-string);stroke-width:1.6}
+.lamp .lb-cap{fill:var(--lamp-off-cap);transition:fill .3s}
+.lamp .lb-body{fill:var(--lamp-off-body);stroke:var(--lamp-off-line);stroke-width:1.5;transition:fill .3s,stroke .3s}
+.lamp .lb-rib{fill:none;stroke:var(--lamp-off-rib);stroke-width:1.2;transition:stroke .3s}
+.lamp .lb-hi{fill:#fff;opacity:0;transition:opacity .3s}
+.lamp .lb-tassel{fill:none;stroke:var(--lamp-off-cap);stroke-width:1.5;stroke-linecap:round;transition:stroke .3s}
+.lamp .lb-word{
+  font-family:'STKaiti','KaiTi','Kaiti SC','AR PL UKai CN','Songti SC','SimSun',serif;
+  font-size:17px;font-weight:700;fill:var(--lamp-off-word);transition:fill .3s;
+}
+.lamp:hover .lb-body{stroke:#e0593f}
+.lamp:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;border-radius:10px}
+.lamp.on svg{filter:drop-shadow(0 0 7px rgba(255,140,70,.8))}
+.lamp.on .lb-body{fill:#db2a20;stroke:#ffd77a}
+.lamp.on .lb-cap{fill:#f6be48}
+.lamp.on .lb-rib{stroke:#ffd88c}
+.lamp.on .lb-hi{opacity:.32}
+.lamp.on .lb-tassel{stroke:#f6be48}
+.lamp.on .lb-word{fill:#fff3cf}
+@keyframes lampPop{
+  0%{transform:scale(.84)}
+  55%{transform:scale(1.12)}
+  100%{transform:scale(1)}
+}
+.lamp.lighting svg{animation:lampPop .5s cubic-bezier(.22,1,.36,1)}
+.lamps-tip{
+  margin:6px 4px 0 !important;font-size:12px !important;line-height:1.6 !important;
+  color:var(--color-text-soft) !important;text-align:center !important;
+}
+.lamps-fill{
+  display:block;margin:8px auto 0;
+  border:none;background:none;cursor:pointer;
+  font-size:12px;color:var(--color-primary);
+  text-decoration:underline;text-underline-offset:3px;
+  padding:4px 8px;
+  transition:opacity .2s;
+}
+.lamps-fill:hover{opacity:.75}
+.lamps-fill[disabled]{opacity:.45;cursor:default;text-decoration:none}
+.lamps-fill[hidden]{display:none}
+
+/* ===== 底部品牌（纯文字版 Mail QB 邮箱） ===== */
+.footer-brand{padding:4px 4% 10px;text-align:right;line-height:1;opacity:.92}
+.footer-brand .b-mail{font-family:'Lucida Grande','Verdana',sans-serif;font-size:23px;font-weight:800;font-style:italic;color:#5aa6f0;letter-spacing:-.5px;vertical-align:middle}
+.footer-brand .b-txt{display:inline-block;vertical-align:middle;text-align:left;margin-left:5px;line-height:1.15}
+.footer-brand .b-txt b{display:block;font-size:13px;color:#1d3160;letter-spacing:.06em}
+.footer-brand .b-txt i{display:block;font-style:normal;font-size:8.5px;color:#5a97db}
+.credit{margin-top:12px;text-align:center;font-size:12px;color:#a58a80;letter-spacing:.1em}
+
+/* ===== 弹层 ===== */
+.wish-overlay{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,238,225,.55);backdrop-filter:blur(3px);z-index:50;
+}
+.wish-overlay p{
+  font-size:clamp(24px,5.6vw,40px);font-weight:bold;color:var(--color-primary);
+  text-shadow:0 2px 14px rgba(217,43,37,.4);
+  background:rgba(255,253,249,.94);padding:22px 34px;border-radius:14px;
+  animation:wpop .6s cubic-bezier(.22,1,.36,1);
+}
+@keyframes wpop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* ===== 飘落物（红包/灯笼/烟花…） ===== */
+.confetti{position:fixed;top:-30px;z-index:60;pointer-events:none;animation:cfall linear forwards}
+@keyframes cfall{to{transform:translateY(108vh) rotate(420deg);opacity:.15}}
+
+/* ===== 金粉/烟花画布 ===== */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
+
+/* ===== 升空孔明灯 ===== */
+.lantern{
+  position:fixed;bottom:-130px;z-index:62;pointer-events:none;
+  animation:lanternRise linear forwards;
+}
+.lantern .body{
+  display:block;width:34px;height:46px;border-radius:45% 45% 50% 50%/55% 55% 45% 45%;
+  background:radial-gradient(circle at 50% 75%,rgba(255,228,160,.98),rgba(255,126,74,.82) 60%,rgba(205,45,35,.5));
+  box-shadow:0 0 26px 10px rgba(255,160,80,.38),inset 0 -8px 12px rgba(255,242,200,.8);
+}
+.lantern .cap{display:block;width:16px;height:5px;margin:0 auto;border-radius:3px;background:#d9a24a}
+@keyframes lanternRise{
+  0%{transform:translateY(0) translateX(0) scale(.5);opacity:0}
+  12%{opacity:1;transform:translateY(-8vh) translateX(6px) scale(1)}
+  50%{transform:translateY(-55vh) translateX(-12px)}
+  100%{transform:translateY(-118vh) translateX(8px) scale(.7);opacity:0}
+}
+
+/* ===== 绽放礼花 ===== */
+.bloom{position:fixed;z-index:57;pointer-events:none;animation:bloomOpen 2.4s ease-out forwards}
+.bloom .petal-ring{position:relative;width:60px;height:60px;transform-origin:center;animation:bloomSpin 2.4s linear}
+.bloom .petal-o{
+  position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;
+  border-radius:50% 0 50% 50%;
+  background:linear-gradient(135deg,rgba(255,190,120,.92),rgba(255,230,170,.75));
+  transform-origin:center;
+}
+@keyframes bloomOpen{
+  0%{transform:scale(0) rotate(0);opacity:0}
+  30%{transform:scale(1) rotate(60deg);opacity:1}
+  100%{transform:scale(1.4) rotate(200deg) translateY(-30px);opacity:0}
+}
+@keyframes bloomSpin{to{transform:rotate(360deg)}}
+
+/* ===== 逐字点亮 ===== */
+.glow-text b{opacity:0;display:inline-block;animation:charIn .5s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes charIn{
+  from{opacity:0;transform:translateY(8px);filter:blur(4px)}
+  to{opacity:1;transform:none;filter:none}
+}
+
+/* ===== 星屑拖尾 ===== */
+.trail-dot{
+  position:fixed;width:6px;height:6px;border-radius:50%;z-index:56;
+  pointer-events:none;animation:trailFade .7s ease-out forwards;
+}
+@keyframes trailFade{
+  from{transform:scale(1);opacity:.9}
+  to{transform:scale(2.6) translateY(-14px);opacity:0}
+}
+
+/* ===== 祝福输入弹窗 ===== */
+.wish-dialog{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
+  background:rgba(60,20,16,.45);backdrop-filter:blur(4px);
+}
+.wish-dialog .panel{
+  background:#fffdf9;border-radius:14px;padding:var(--space-lg) var(--space-lg) var(--space-md);
+  width:min(88vw,360px);text-align:center;
+  box-shadow:0 20px 50px rgba(120,30,20,.32);
+  animation:wpop .5s cubic-bezier(.22,1,.36,1);
+}
+.wish-dialog .panel h3{font-size:16px;color:var(--color-text-body);margin-bottom:var(--space-sm)}
+.wish-dialog .panel p.tip{font-size:12px;color:#a08279;margin-bottom:var(--space-md);line-height:1.6}
+.wish-dialog input{
+  width:100%;height:42px;border:1.5px solid #f0d6c9;border-radius:8px;
+  padding:0 var(--space-md);font-size:15px;outline:none;text-align:center;
+  transition:border-color .2s;font-family:inherit;
+}
+.wish-dialog input:focus{border-color:var(--color-primary)}
+.wish-dialog .actions{margin-top:var(--space-md);display:flex;gap:var(--space-sm);justify-content:center}
+.wish-dialog .actions button{
+  height:36px;padding:0 var(--space-lg);border:none;border-radius:8px;
+  font-size:14px;cursor:pointer;transition:filter .2s,transform .15s;font-family:inherit;
+}
+.wish-dialog .actions .ok{background:var(--color-primary);color:#fff}
+.wish-dialog .actions .skip{background:#f8ebe3;color:#8a6a60}
+.wish-dialog .actions button:hover{filter:brightness(1.06)}
+.wish-dialog .actions button:active{transform:scale(.97)}
+
+@media (max-width:480px){
+  .content p{text-align:left}
+  .lamps{padding:12px 6px 10px}
+}
+
+/* ===== 深色 / 浅色主题开关（沿用 laixinquan.github.io 的太阳/月亮滑块） ===== */
+.theme-fab{
+  position:fixed;top:18px;right:18px;z-index:70;
+  display:flex;align-items:center;justify-content:center;
+}
+.theme-switch{
+  position:relative;width:96px;height:40px;border-radius:40px;
+  overflow:hidden;cursor:pointer;flex:none;
+  box-shadow:inset 0 0 0 1px rgba(20,30,25,.10),0 1px 2px rgba(20,30,25,.08);
+  -webkit-tap-highlight-color:transparent;
+  transition:box-shadow .28s ease;
+}
+html[data-theme="dark"] .theme-switch{
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),0 1px 2px rgba(0,0,0,.5);
+}
+.theme-switch:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}
+.theme-canvas{
+  position:absolute;left:0;top:0;width:220px;height:90px;
+  transform:scale(0.4364);transform-origin:0 0;
+  border-radius:90px;overflow:hidden;
+  background:
+    radial-gradient(circle at 18% 20px, #fff, #fff 6px, transparent 7px, transparent),
+    radial-gradient(circle at 35% 45px, #fff, #fff 1px, transparent 2px, transparent),
+    radial-gradient(circle at 10% 70px, #fff, #fff 2.5px, transparent 3.5px, transparent),
+    radial-gradient(circle at 25% 15px, #fff, #fff 3px, transparent 4px, transparent),
+    radial-gradient(circle at 15% 50px, #fff, #fff 1.5px, transparent 2.5px, transparent),
+    radial-gradient(circle at 30% 75px, #fff, #fff 5px, transparent 6px, transparent),
+    radial-gradient(circle at 5% 30px, #fff, #fff 0.5px, transparent 1.5px, transparent),
+    radial-gradient(circle at 25% 60px, #fff, #fff 0.5px, transparent 1.5px, transparent),
+    radial-gradient(circle at 7% 35px, #fff, #fff 0.5px, transparent 1.5px, transparent),
+    linear-gradient(90deg,#2b303e,#2b303e 50%,#5a81b4 50%,#5a81b4);
+  background-repeat:no-repeat;
+  background-size:200% 100%;
+  background-position:100% 0;
+  transition:background-position .5s ease;
+}
+.theme-canvas::before,
+.theme-canvas::after{content:"";position:absolute;transition:all .5s ease}
+/* 太阳 */
+.theme-canvas::before{
+  width:75px;height:75px;border-radius:50%;
+  background:#e9cb50;inset:7.5px;
+  box-shadow:0 0 5px #333,inset 2px 2px 3px #f8f4e4,inset -2px -2px 3px #665613;
+  z-index:1;
+}
+/* 光晕与云朵 */
+.theme-canvas::after{
+  width:70px;height:70px;inset:10px;border-radius:50%;
+  box-shadow:
+    10px 60px 0 10px #fff, 65px 60px 0 5px #fff, 95px 70px 0 10px #fff,
+    135px 45px 0 5px #fff, 170px 35px 0 10px #fff, 195px -5px 0 10px #fff,
+    -10px 0 0 50px rgba(255,255,255,.2),
+    15px 0 0 50px rgba(255,255,255,.15),
+    40px 0 0 50px rgba(255,255,255,.21),
+    10px 40px 0 10px #abc1d9, 70px 35px 0 10px #abc1d9, 95px 40px 0 10px #abc1d9,
+    135px 20px 0 10px #abc1d9, 155px 15px 0 10px #abc1d9, 190px -20px 0 10px #abc1d9;
+}
+.theme-switch:hover .theme-canvas::before{filter:contrast(90%) brightness(110%)}
+/* 夜间状态 */
+.theme-canvas.active{background-position:0 0}
+.theme-canvas.active::before{
+  transform:translateX(130px);
+  background:
+    radial-gradient(circle at 50% 20px, #939aa5, #939aa5 6.5px, transparent 7px, transparent),
+    radial-gradient(circle at 35% 45px, #939aa5, #939aa5 11.5px, transparent 12px, transparent),
+    radial-gradient(circle at 72% 50px, #939aa5, #939aa5 8.5px, transparent 9px, transparent),
+    radial-gradient(#cbcdda, #cbcdda);
+}
+.theme-canvas.active::after{
+  transform:translateX(130px);
+  box-shadow:
+    10px 60px 0 10px transparent, 65px 60px 0 5px transparent, 95px 70px 0 10px transparent,
+    135px 45px 0 5px transparent, 170px 35px 0 10px transparent, 195px -5px 0 10px transparent,
+    10px 0 0 50px rgba(255,255,255,.2),
+    -15px 0 0 50px rgba(255,255,255,.15),
+    -40px 0 0 50px rgba(255,255,255,.21),
+    10px 40px 0 10px transparent, 70px 35px 0 10px transparent, 95px 40px 0 10px transparent,
+    135px 20px 0 10px transparent, 155px 15px 0 10px transparent, 190px -20px 0 10px transparent;
+}
+/* 切换瞬间统一过渡，避免只有部分元素渐变 */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after{
+  transition:background-color .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease !important;
+}
+
+/* ===== 深色主题：红火守岁夜（由右上角开关写入 html[data-theme]） ===== */
+html[data-theme="dark"]{
+  --color-bg-page:#1b0a10;
+  --color-card:#2a1118;
+  --color-text-body:#ffeede;
+  --color-text-soft:#c29a8e;
+  --color-line:#4a2029;
+  --color-string:#d9a24a;
+  --lamp-off-body:#4b2630;
+  --lamp-off-line:#6e3c48;
+  --lamp-off-word:#9a6b74;
+  --lamp-off-cap:#8a6a4a;
+  --lamp-off-rib:#5e3440;
+}
+html[data-theme="dark"] body{background:
+  radial-gradient(900px 420px at 50% -120px,#3a121a 0%,rgba(58,18,26,0) 70%),
+  var(--color-bg-page)}
+html[data-theme="dark"] .card{box-shadow:0 12px 36px rgba(0,0,0,.55)}
+html[data-theme="dark"] .lamps{background:linear-gradient(180deg,rgba(64,32,38,.55),rgba(42,17,24,0))}
+html[data-theme="dark"] .lamps.on-all{background:linear-gradient(180deg,rgba(80,42,34,.6),rgba(42,17,24,0))}
+html[data-theme="dark"] .footer-brand .b-txt b{color:#ffeede}
+html[data-theme="dark"] .credit{color:#8a626c}
+html[data-theme="dark"] .wish-overlay{background:rgba(12,4,8,.62)}
+html[data-theme="dark"] .wish-overlay p{
+  background:rgba(42,17,24,.95);color:#ffd08a;
+  text-shadow:0 2px 14px rgba(255,150,60,.5);
+}
+html[data-theme="dark"] .wish-dialog{background:rgba(8,3,5,.62)}
+html[data-theme="dark"] .wish-dialog .panel{background:#2a1118;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+html[data-theme="dark"] .wish-dialog .panel h3{color:var(--color-text-body)}
+html[data-theme="dark"] .wish-dialog .panel p.tip{color:#c29a8e}
+html[data-theme="dark"] .wish-dialog input{background:#3a1b24;border-color:#5e2d3a;color:var(--color-text-body)}
+html[data-theme="dark"] .wish-dialog .actions .skip{background:#4a2530;color:#f0c9bc}
+/* 窄屏时卡片贴近屏幕右缘，主题开关改为右下角悬浮，避免遮住横幅 */
+@media (max-width:860px){
+  body{padding-bottom:78px}
+  .theme-fab{top:auto;right:12px;bottom:12px}
+  .theme-switch{width:84px;height:35px}
+  .theme-canvas{transform:scale(0.3818)}
+}
