@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b4179"/>
+      <stop offset="1" stop-color="#152349"/>
+    </linearGradient>
+    <radialGradient id="pt" cx=".35" cy=".3" r=".85">
+      <stop offset="0" stop-color="#ffd0dc"/>
+      <stop offset="1" stop-color="#ea5578"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <g transform="translate(32,33)">
+    <ellipse cx="0" cy="-13" rx="8" ry="11" fill="url(#pt)" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-13" rx="8" ry="11" fill="url(#pt)" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-13" rx="8" ry="11" fill="url(#pt)" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-13" rx="8" ry="11" fill="url(#pt)" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-13" rx="8" ry="11" fill="url(#pt)" transform="rotate(288)"/>
+    <circle r="4.6" fill="#ffd979"/>
+    <circle r="2" fill="#f0a63a"/>
+  </g>
+  <circle cx="11" cy="12" r="1.9" fill="#fff" opacity=".85"/>
+  <circle cx="53" cy="14" r="1.4" fill="#fff" opacity=".65"/>
+  <circle cx="52" cy="51" r="1.7" fill="#fff" opacity=".6"/>
+</svg>

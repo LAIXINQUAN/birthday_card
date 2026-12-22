@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冬至快乐 · QB Mail 贺卡</title>
+<meta name="description" content="冬至大如年，人间小团圆——一场雪、一碗汤圆、一枝九九消寒梅，送给每一个你。">
+<meta property="og:title" content="🥟 冬至快乐 · QB Mail 贺卡">
+<meta property="og:description" content="冬至大如年，人间小团圆。点开收下这份送给所有人的冬至祝福。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://laixinquan.github.io/birthday_card/dongzhi/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="card">
+  <!-- ===== 顶部横幅：冬至雪夜（纯 SVG，随主题自适应） ===== -->
+  <div class="banner">
+    <svg class="banner-art" viewBox="0 0 600 250" role="img" aria-label="冬至雪夜：圆月、雪屋、梅枝与一碗热汤圆">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#152349"/>
+          <stop offset=".5" stop-color="#2b4179"/>
+          <stop offset=".82" stop-color="#5d6fa6"/>
+          <stop offset="1" stop-color="#93a0c9"/>
+        </linearGradient>
+        <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#fff3cf" stop-opacity=".85"/>
+          <stop offset=".45" stop-color="#fff3cf" stop-opacity=".26"/>
+          <stop offset="1" stop-color="#fff3cf" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="snowFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d3e0f8"/>
+          <stop offset="1" stop-color="#a5bbe2"/>
+        </linearGradient>
+        <linearGradient id="snowNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f8fbff"/>
+          <stop offset="1" stop-color="#d3dff6"/>
+        </linearGradient>
+        <!-- 梅花一朵（5 瓣 + 金蕊） -->
+        <g id="bz">
+          <circle cx="0" cy="-5" r="4" fill="#ffc4d4"/>
+          <circle cx="4.8" cy="-1.5" r="4" fill="#ffc4d4"/>
+          <circle cx="3" cy="4" r="4" fill="#f7a4bc"/>
+          <circle cx="-3" cy="4" r="4" fill="#f7a4bc"/>
+          <circle cx="-4.8" cy="-1.5" r="4" fill="#ffc4d4"/>
+          <circle r="2.1" fill="#ffe08a"/>
+        </g>
+      </defs>
+
+      <rect width="600" height="250" fill="url(#sky)"/>
+
+      <!-- 星空 -->
+      <g fill="#fff">
+        <circle cx="34" cy="30" r="1.3" opacity=".85"/>
+        <circle cx="86" cy="52" r="1" opacity=".6"/>
+        <circle cx="132" cy="22" r="1.5" opacity=".8"/>
+        <circle cx="176" cy="58" r="1" opacity=".55"/>
+        <circle cx="228" cy="26" r="1.2" opacity=".75"/>
+        <circle cx="262" cy="60" r="1" opacity=".5"/>
+        <circle cx="318" cy="22" r="1.3" opacity=".8"/>
+        <circle cx="352" cy="52" r="1" opacity=".55"/>
+        <circle cx="398" cy="30" r="1.4" opacity=".85"/>
+        <circle cx="436" cy="64" r="1" opacity=".5"/>
+        <circle cx="548" cy="34" r="1.3" opacity=".75"/>
+        <circle cx="574" cy="76" r="1" opacity=".55"/>
+        <circle cx="66" cy="88" r="1" opacity=".45"/>
+        <circle cx="566" cy="128" r="1.1" opacity=".45"/>
+      </g>
+
+      <!-- 圆月 -->
+      <circle cx="492" cy="62" r="62" fill="url(#moonGlow)"/>
+      <circle cx="492" cy="62" r="27" fill="#fff2cf"/>
+      <circle cx="482" cy="56" r="4.2" fill="#f1dfb1" opacity=".7"/>
+      <circle cx="500" cy="70" r="5.6" fill="#f1dfb1" opacity=".55"/>
+
+      <!-- 远山 -->
+      <path d="M0 206 Q70 186 140 202 T300 196 T470 204 T600 194 L600 250 L0 250 Z" fill="#8399c8" opacity=".65"/>
+      <!-- 雪丘 -->
+      <path d="M0 226 Q80 208 170 220 T340 214 T500 222 T600 214 L600 250 L0 250 Z" fill="url(#snowFar)"/>
+
+      <!-- 雪中小屋 -->
+      <g>
+        <circle cx="457" cy="213" r="15" fill="#ffd679" opacity=".16"/>
+        <circle cx="482" cy="213" r="15" fill="#ffd679" opacity=".16"/>
+        <rect x="438" y="198" width="64" height="30" rx="2" fill="#24335e"/>
+        <rect x="490" y="176" width="9" height="17" fill="#24335e"/>
+        <rect x="488" y="172" width="13" height="5" rx="2" fill="#fff"/>
+        <path d="M430 200 L470 172 L510 200 Z" fill="#eef4ff"/>
+        <path d="M430 200 L470 172 L510 200" fill="none" stroke="#b9c9ea" stroke-width="2"/>
+        <rect x="451" y="207" width="13" height="13" rx="1.5" fill="#ffd679"/>
+        <rect x="476" y="207" width="13" height="13" rx="1.5" fill="#ffd679"/>
+      </g>
+
+      <!-- 近处雪地 -->
+      <path d="M0 236 Q110 224 220 234 T440 232 T600 236 L600 250 L0 250 Z" fill="url(#snowNear)"/>
+
+      <!-- 梅枝 -->
+      <g fill="none" stroke="#2d2233" stroke-linecap="round">
+        <path d="M-6 172 C 34 152 66 132 100 102 S 152 58 200 44" stroke-width="5.5"/>
+        <path d="M 36 152 C 34 132 30 116 20 98" stroke-width="3.2"/>
+        <path d="M 100 102 C 116 90 132 82 154 78" stroke-width="3.2"/>
+        <path d="M 150 66 C 168 72 180 82 190 98" stroke-width="2.8"/>
+        <path d="M 58 140 C 70 124 74 110 68 96" stroke-width="2.6"/>
+      </g>
+      <use href="#bz" transform="translate(20,96) scale(.92)"/>
+      <use href="#bz" transform="translate(68,94) scale(.82)"/>
+      <use href="#bz" transform="translate(58,136) scale(.95)"/>
+      <use href="#bz" transform="translate(104,96) scale(.9)"/>
+      <use href="#bz" transform="translate(132,82) scale(.78)"/>
+      <use href="#bz" transform="translate(154,76) scale(.95)"/>
+      <use href="#bz" transform="translate(190,98) scale(.9)"/>
+      <use href="#bz" transform="translate(198,44) scale(1)"/>
+      <use href="#bz" transform="translate(126,66) scale(.72)"/>
+
+      <!-- 一碗热汤圆 -->
+      <g>
+        <path d="M64 186 q-5 -9 2 -16 q5 -8 0 -15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+        <path d="M82 181 q-5 -9 2 -16 q5 -8 0 -15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".4"/>
+        <path d="M100 186 q-5 -9 2 -16 q5 -8 0 -15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+        <ellipse cx="82" cy="212" rx="40" ry="10" fill="#dde5f6"/>
+        <circle cx="63" cy="206" r="9.5" fill="#fffaf0"/>
+        <circle cx="82" cy="202" r="10.5" fill="#fffaf0"/>
+        <circle cx="101" cy="206" r="9.5" fill="#fffaf0"/>
+        <path d="M42 212 Q46 240 82 240 Q118 240 122 212 Z" fill="#f8f1e4"/>
+        <path d="M42 212 Q46 240 82 240 Q118 240 122 212" fill="none" stroke="#c8d3ea" stroke-width="2"/>
+        <path d="M56 228 Q82 236 108 228" fill="none" stroke="#7fa2dd" stroke-width="2" opacity=".55"/>
+      </g>
+
+      <!-- 标题 -->
+      <g text-anchor="middle" font-family="'STKaiti','KaiTi','Kaiti SC','AR PL UKai CN','Songti SC','SimSun',serif">
+        <text x="296" y="121" font-size="74" font-weight="700" fill="#fff6e2" letter-spacing="10">冬至</text>
+      </g>
+      <text x="300" y="151" text-anchor="middle" font-family="Verdana,'Microsoft YaHei',sans-serif" font-size="11" fill="#c8d5f5" letter-spacing="4">DONGZHI · 2026.12.22</text>
+      <text x="300" y="178" text-anchor="middle" font-family="'STKaiti','KaiTi','Microsoft YaHei',serif" font-size="15" fill="#ffe6c2" letter-spacing="3">冬至大如年 · 人间小团圆</text>
+
+      <!-- 飘雪点缀 -->
+      <g fill="#fff">
+        <circle cx="258" cy="40" r="1.6" opacity=".7"/>
+        <circle cx="336" cy="88" r="1.3" opacity=".55"/>
+        <circle cx="374" cy="146" r="1.8" opacity=".6"/>
+        <circle cx="418" cy="118" r="1.3" opacity=".5"/>
+        <circle cx="566" cy="170" r="1.6" opacity=".55"/>
+        <circle cx="230" cy="112" r="1.2" opacity=".5"/>
+        <circle cx="160" cy="158" r="1.5" opacity=".45"/>
+        <circle cx="530" cy="112" r="1.2" opacity=".5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="content">
+    <h2>致每一个你：</h2>
+    <p class="glow-text" id="wishText">冬至快乐！今夜最长，愿你想念的人，都在身旁。</p>
+    <p>
+      北方的你，记得吃一碗热气腾腾的饺子；南方的你，别忘了盛一碗甜糯的汤圆。无论身在何处，愿有人与你立黄昏，有人问你粥可温；愿你三冬暖，愿你春不寒。
+    </p>
+
+    <!-- ===== 九九消寒图：九朵梅花 × 九瓣，点一瓣染一瓣 ===== -->
+    <section class="plum" aria-label="九九消寒图">
+      <div class="plum-head">
+        <span class="plum-title">九九消寒图</span>
+        <span class="plum-count" id="plumCount">已染 0 / 81 瓣</span>
+      </div>
+      <p class="plum-desc">冬至起数九，画一枝素梅：九朵花、每朵九瓣，每天染一瓣，染满八十一瓣，春天就来了。</p>
+      <div class="plum-scene" id="plumScene">
+        <svg class="branch" viewBox="0 0 320 220" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-linecap="round">
+            <path d="M6 212 C 50 196 92 168 130 140 S 204 92 244 68 S 296 44 314 22" stroke-width="7"/>
+            <path d="M56 186 C 48 160 40 138 28 112" stroke-width="4.5"/>
+            <path d="M132 140 C 128 114 120 94 110 74" stroke-width="4.5"/>
+            <path d="M204 90 C 212 72 218 58 222 40" stroke-width="4.2"/>
+            <path d="M244 68 C 252 82 256 90 268 100" stroke-width="4.2"/>
+            <path d="M288 44 C 297 66 298 96 294 122" stroke-width="4.2"/>
+          </g>
+          <!-- 未绽放的小花苞 -->
+          <g fill="#f7b6c8">
+            <circle cx="66" cy="172" r="3.4"/>
+            <circle cx="154" cy="122" r="3.2"/>
+            <circle cx="204" cy="90" r="3.2"/>
+            <circle cx="272" cy="62" r="3"/>
+            <circle cx="296" cy="46" r="3"/>
+            <circle cx="36" cy="150" r="3"/>
+          </g>
+          <!-- 枝头落雪 -->
+          <g class="branch-snow" fill="none" stroke-linecap="round">
+            <path d="M92 168 q 14 -8 26 -17" stroke-width="2.2"/>
+            <path d="M214 88 q 10 -11 16 -20" stroke-width="2.2"/>
+            <path d="M256 52 q 12 -6 22 -14" stroke-width="2.2"/>
+          </g>
+        </svg>
+      </div>
+      <p class="plum-tip" id="plumTip">点一点花瓣，为它染上颜色。</p>
+      <button class="plum-fill" id="plumFill" type="button">替我染满这枝梅</button>
+    </section>
+
+    <button class="btn" id="playBtn" type="button">点亮冬至</button>
+  </div>
+
+  <div class="footer-brand" aria-label="Mail QB邮箱 laixinqb@qq.com">
+    <span class="b-mail">Mail</span>
+    <span class="b-txt"><b>QB 邮箱</b><i>laixinqb@qq.com</i></span>
+  </div>
+</div>
+<footer class="credit">— QB Mail · by LAIXINQB —</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
