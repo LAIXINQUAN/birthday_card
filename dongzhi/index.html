@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dce8fa">
+<script>/* 提前应用主题，避免首屏闪烁；与 laixinquan.github.io 共用 hst-theme，同源下主题设置互通 */(function(){var t="light";try{t=localStorage.getItem("hst-theme");}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.setAttribute("content","#0c1630");})();</script>
 <title>冬至快乐 · QB Mail 贺卡</title>
 <meta name="description" content="冬至大如年，人间小团圆——一场雪、一碗汤圆、一枝九九消寒梅，送给每一个你。">
 <meta property="og:title" content="🥟 冬至快乐 · QB Mail 贺卡">
@@ -15,6 +17,13 @@
 <body>
 
 <canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- 深色 / 浅色主题开关（太阳 / 月亮滑块） -->
+<div class="theme-fab">
+  <div class="theme-switch" role="switch" tabindex="0" aria-checked="false" aria-label="切换深色/浅色主题">
+    <div class="theme-canvas"></div>
+  </div>
+</div>
 
 <div class="card">
   <!-- ===== 顶部横幅：冬至雪夜（纯 SVG，随主题自适应） ===== -->
