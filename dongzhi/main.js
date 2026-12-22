@@ -445,5 +445,44 @@
     },totalMs);
   });
 
+  /* ===== 深色 / 浅色主题切换 =====
+     与 laixinquan.github.io 共用 localStorage 的 hst-theme，同源下主题设置互通；
+     首次访问没有存过值时，由 <head> 里的脚本跟随系统 prefers-color-scheme。 */
+  var THEME_KEY='hst-theme';
+  var rootEl=document.documentElement;
+  var themeCanvas=document.querySelector('.theme-canvas');
+  var themeSwitch=document.querySelector('.theme-switch');
+  var metaColor=document.querySelector('meta[name="theme-color"]');
+
+  function isDarkTheme(){return rootEl.getAttribute('data-theme')==='dark';}
+  function syncTheme(){
+    var dark=isDarkTheme();
+    if(themeCanvas)themeCanvas.classList.toggle('active',dark);
+    if(themeSwitch)themeSwitch.setAttribute('aria-checked',dark?'true':'false');
+    if(metaColor)metaColor.setAttribute('content',dark?'#0c1630':'#dce8fa');
+  }
+  function applyTheme(theme,remember){
+    rootEl.setAttribute('data-theme',theme);
+    if(remember!==false){try{localStorage.setItem(THEME_KEY,theme);}catch(e){}}
+    syncTheme();
+  }
+  function toggleTheme(){
+    /* 切换期间给整页加过渡，切完移除，避免影响后续交互 */
+    rootEl.classList.add('theme-transition');
+    later(function(){rootEl.classList.remove('theme-transition');},320);
+    applyTheme(isDarkTheme()?'light':'dark');
+  }
+  if(themeSwitch){
+    themeSwitch.addEventListener('click',toggleTheme);
+    themeSwitch.addEventListener('keydown',function(e){
+      if(e.key===' '||e.key==='Enter'){e.preventDefault();toggleTheme();}
+    });
+  }
+  /* 另一个标签页（如 laixinquan.github.io 首页）改了主题，这边跟着变 */
+  window.addEventListener('storage',function(e){
+    if(e.key===THEME_KEY&&(e.newValue==='dark'||e.newValue==='light'))applyTheme(e.newValue,false);
+  });
+  syncTheme();
+
   updatePlumText();
 })();
