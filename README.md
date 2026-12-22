@@ -12,7 +12,8 @@ https://laixinquan.github.io/birthday_card/dongzhi/
 - 雪夜横幅（圆月、雪屋、梅枝、一碗热汤圆）
 - 九九消寒图：九朵梅花 × 九瓣，点一瓣染一瓣，共 81 瓣，染满后「九九尽 · 春归来」
 - 「点亮冬至」：Web Audio 合成原创五声音阶古筝曲，飘落 🥟🍡❄️ 与放飞暖灯祝福
-- 常年飘雪 canvas、星尘拖尾、亮/暗色模式、移动端适配
+- 右上角太阳/月亮滑块一键切换深浅色（与 laixinquan.github.io 共用 localStorage 的 `hst-theme`）
+- 常年飘雪 canvas、星尘拖尾、移动端适配
 
 ## 定制祝福对象的名字
 在链接后加 `#名字` 或 `?name=名字`：
