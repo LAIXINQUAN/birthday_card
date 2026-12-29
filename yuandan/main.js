@@ -791,7 +791,7 @@
   /* ===== 背景音乐：一点（Muyoi / Pezzi） =====
      网易云外链播放器对会员曲目在不登录时会一直停在 00:00 不出声，
      所以改为直接播同目录下的 yidian.mp3；找不到文件时显示提示与官方收听链接。
-     页面打开即尝试自动播放（循环）；浏览器若以“未交互”为由拦截，则等首次点击/按键时自动续播。
+     不自动播放：由用户点面板里的 ▶ 播放才开始（循环播放）。
      原生 <audio> 不占主线程，烟花照常 60fps。 */
   /* 音源：优先仓库同目录的 yidian.mp3，仓库里没有时回退到云端副本 */
   var BGM_SOURCES=['yidian.mp3','https://aka.doubaocdn.com/s/7y35GisBw2'];
@@ -801,9 +801,6 @@
   var bgmAudio=null;
   var bgmPlaying=false;
   var bgmLoading=false;
-  var bgmAutoPending=false;   /* 自动播放被浏览器拦下，等待用户第一次交互 */
-  var bgmUserPaused=false;    /* 用户手动按了暂停，之后交互不再自动续播 */
-  var bgmAutoTried=false;
 
   function setBgmBtn(on,label){
     bgmPlaying=on;
@@ -813,7 +810,6 @@
   }
   function bgmFail(){
     bgmLoading=false;
-    bgmAutoPending=false;
     setBgmBtn(false);
     if(bgmTip)bgmTip.classList.add('show');
   }
@@ -827,7 +823,7 @@
         if(!bgmLoading&&!bgmPlaying)return;
         if(bgmSrcIdx<BGM_SOURCES.length-1){
           bgmSrcIdx++;
-          startBgm(bgmWasAuto);
+          startBgm();
         }else{
           bgmFail();
         }
@@ -840,35 +836,22 @@
   }
   function stopBgm(){
     if(bgmAudio)bgmAudio.pause();
-    bgmLoading=false;bgmAutoPending=false;
+    bgmLoading=false;
     setBgmBtn(false);
   }
-  function armAutoResume(){
-    bgmAutoPending=true;
-    var events=['pointerdown','keydown','touchstart'];
-    function resume(){
-      events.forEach(function(ev){window.removeEventListener(ev,resume,true);});
-      if(bgmAutoPending && !bgmUserPaused){bgmAutoPending=false;startBgm(true);}
-    }
-    events.forEach(function(ev){window.addEventListener(ev,resume,true);});
-  }
-  /* auto=true 表示自动播放尝试：失败不弹缺失提示，被浏览器拦截则挂起等待首次交互 */
-  var bgmWasAuto=false;
   var bgmReq=0;
-  function startBgm(auto){
+  function startBgm(){
     var my=++bgmReq;
-    bgmWasAuto=!!auto;
     var audio=ensureBgmAudio(bgmSrcIdx);
     if(bgmTip)bgmTip.classList.remove('show');
     bgmLoading=true;
-    if(!auto)bgmAutoPending=false;
     setBgmBtn(true,'⏳ 加载中…');
     var pr;
-    try{pr=audio.play();}catch(e){if(my!==bgmReq)return;bgmLoading=false;if(auto){armAutoResume();setBgmBtn(false);}else bgmFail();return;}
+    try{pr=audio.play();}catch(e){if(my!==bgmReq)return;bgmLoading=false;bgmFail();return;}
     if(pr&&pr.then){
       pr.then(function(){
         if(my!==bgmReq)return;
-        bgmLoading=false;bgmAutoPending=false;
+        bgmLoading=false;
         setBgmBtn(true);
         if(playing)stopSynth();
       }).catch(function(err){
@@ -876,16 +859,15 @@
         bgmLoading=false;
         var name=err&&err.name;
         if(name==='NotAllowedError'){
-          /* 浏览器自动播放策略拦截：等用户第一次点击/按键再播 */
+          /* 用户手势外被拦：保持未播放状态，等用户点 ▶ */
           setBgmBtn(false);
-          if(auto)armAutoResume();else bgmAutoPending=false;
         }else if(name==='AbortError'){
           /* 暂停/切换音源引起的正常中断，交给 error 处理或忽略 */
-          if(bgmSrcIdx<BGM_SOURCES.length-1){bgmSrcIdx++;startBgm(auto);}
+          if(bgmSrcIdx<BGM_SOURCES.length-1){bgmSrcIdx++;startBgm();}
           else setBgmBtn(false);
         }else{
           /* 音源加载失败：换下一个音源，全失败才提示 */
-          if(bgmSrcIdx<BGM_SOURCES.length-1){bgmSrcIdx++;startBgm(auto);}
+          if(bgmSrcIdx<BGM_SOURCES.length-1){bgmSrcIdx++;startBgm();}
           else bgmFail();
         }
       });
@@ -897,25 +879,10 @@
   if(bgmBtn){
     bgmBtn.addEventListener('click',function(){
       if(bgmLoading)return;
-      if(bgmPlaying){
-        bgmUserPaused=true;
-        bgmAutoPending=false;
-        stopBgm();
-      }else{
-        bgmUserPaused=false;
-        startBgm(false);
-      }
+      if(bgmPlaying)stopBgm();
+      else startBgm();
     });
   }
-  /* 页面打开自动播放 */
-  function tryAutoplayBgm(){
-    if(bgmAutoTried)return;
-    bgmAutoTried=true;
-    startBgm(true);
-  }
-  if(document.readyState==='complete')later(tryAutoplayBgm,0);
-  else window.addEventListener('load',function(){later(tryAutoplayBgm,0);});
-
   /* 靠右吸附的小标签：点开才展开播放器面板，点 › 收起（收起不打断播放） */
   var bgmDock=document.getElementById('bgm');
   var bgmTab=document.getElementById('bgmTab');
