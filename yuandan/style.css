@@ -43,6 +43,11 @@ body{
 .banner{position:relative;text-align:center;background:#070b20;line-height:0}
 .banner-art{width:100%;height:auto;display:block}
 
+.banner-art .fw-pulse{transform-box:fill-box;transform-origin:center;animation:fwPulse 3.4s ease-in-out infinite}
+@keyframes fwPulse{
+  0%,100%{opacity:.5;transform:scale(.8) rotate(-8deg)}
+  50%{opacity:1;transform:scale(1.1) rotate(8deg)}
+}
 /* ===== 内容区 ===== */
 .content{padding:var(--space-sm) 4% var(--space-lg)}
 .content h2{margin:var(--space-xs) 2%;font-size:14px;font-weight:normal}
@@ -79,58 +84,68 @@ body{
 .countdown.arrived .cd-label{font-size:15px;font-weight:bold;color:var(--color-primary);letter-spacing:.12em}
 .countdown.arrived .cd-cells{display:none}
 
-/* ===== 点亮烟花：九朵烟花，点亮新一年 ===== */
+/* ===== 点亮烟花：点夜空，放九朵烟花，点亮新一年 ===== */
 .fws{
   margin:20px 2% 4px;
   padding:14px 12px 12px;
   border:1px solid var(--color-line);
   border-radius:12px;
   background:linear-gradient(180deg,rgba(240,244,255,.75),rgba(255,255,255,0));
-  transition:background .4s ease;
+  transition:background .4s ease,box-shadow .4s ease;
 }
-.fws.on-all{background:linear-gradient(180deg,rgba(255,240,205,.8),rgba(255,255,255,0))}
+.fws.on-all{
+  background:linear-gradient(180deg,rgba(255,240,205,.8),rgba(255,255,255,0));
+  box-shadow:0 0 0 1px rgba(232,182,76,.45),0 8px 26px rgba(232,182,76,.22);
+}
 .fws-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
 .fws-title{font-size:14px;font-weight:bold;color:var(--color-text-body);letter-spacing:.12em}
-.fws-count{font-size:12px;color:var(--color-text-soft);letter-spacing:.04em}
+.fws-count{font-size:12px;color:var(--color-text-soft);letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .fws-desc{margin:6px 4px 8px !important;font-size:12px !important;line-height:1.7 !important;color:var(--color-text-soft) !important;text-align:left !important}
 .fw-scene{
   position:relative;
   width:100%;max-width:420px;margin:0 auto;
   aspect-ratio:320/200;
-  border-radius:10px;
+  border-radius:12px;
   overflow:hidden;
-  background:
-    radial-gradient(140% 90% at 50% 110%,#38468a 0%,rgba(56,70,138,0) 60%),
-    linear-gradient(180deg,#0a1030 0%,#16214e 62%,#2c3878 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
-}
-.fw-scene .fw-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.fw-btn{
-  position:absolute;
-  width:19%;aspect-ratio:1;
-  transform:translate(-50%,-50%);
-  border:none;background:none;padding:0;
-  cursor:pointer;pointer-events:auto;
+  cursor:crosshair;
+  touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
-  z-index:2;
+  background:
+    radial-gradient(140% 90% at 50% 110%,#3a4a95 0%,rgba(56,70,138,0) 62%),
+    radial-gradient(80% 60% at 50% 0%,#1b2860 0%,rgba(27,40,96,0) 70%),
+    linear-gradient(180deg,#070c26 0%,#111b47 58%,#243170 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 0 40px rgba(5,10,35,.55);
 }
-.fw-btn svg{display:block;width:100%;height:100%;overflow:visible}
-.fw-btn .ray{stroke:rgba(255,255,255,.24);stroke-width:1.9;stroke-linecap:round;transition:stroke .35s}
-.fw-btn .dot{fill:rgba(255,255,255,.28);transition:fill .35s}
-.fw-btn .core{fill:rgba(255,255,255,.18);transition:fill .35s}
-.fw-btn:hover .ray{stroke:rgba(255,255,255,.52)}
-.fw-btn:hover .dot{fill:rgba(255,255,255,.55)}
-.fw-btn:focus-visible{outline:2px solid var(--color-gold);outline-offset:2px;border-radius:50%}
-.fw-btn.on svg{filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 14px var(--c))}
-.fw-btn.on .ray{stroke:var(--c);stroke-width:2.4}
-.fw-btn.on .dot{fill:#fff}
-.fw-btn.on .core{fill:var(--c)}
-@keyframes fwPop{
-  0%{transform:translate(-50%,-50%) scale(.4)}
-  60%{transform:translate(-50%,-50%) scale(1.18)}
-  100%{transform:translate(-50%,-50%) scale(1)}
+.fw-scene:focus-visible{outline:2px solid var(--color-gold);outline-offset:2px}
+.fw-scene .fw-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fw-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.fw-hint{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:13px;color:rgba(255,236,190,.9);letter-spacing:.08em;white-space:nowrap;
+  padding:6px 14px;border-radius:999px;pointer-events:none;
+  background:rgba(10,16,44,.42);border:1px solid rgba(255,224,150,.35);
+  text-shadow:0 1px 8px rgba(255,200,100,.5);
+  animation:hintPulse 2.2s ease-in-out infinite;
+  transition:opacity .4s ease;
 }
-.fw-btn.igniting{animation:fwPop .55s cubic-bezier(.22,1,.36,1)}
+.fw-hint.gone{animation:none;opacity:0}
+@keyframes hintPulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.82}
+  50%{transform:translate(-50%,-50%) scale(1.06);opacity:1}
+}
+.fw-scene.on-all{box-shadow:inset 0 0 0 1px rgba(255,220,140,.55),inset 0 0 46px rgba(255,190,90,.28),0 0 22px rgba(232,182,76,.35)}
+.fw-dots{display:flex;justify-content:center;gap:8px;margin:10px 0 0}
+.fw-dots span{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--color-line);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.04);
+  transition:background .3s ease,transform .3s ease,box-shadow .3s ease;
+}
+.fw-dots span.on{
+  background:var(--dot-c,var(--color-gold));
+  transform:scale(1.25);
+  box-shadow:0 0 8px var(--dot-c,var(--color-gold));
+}
 .fws-tip{
   margin:8px 4px 0 !important;font-size:12px !important;line-height:1.6 !important;
   color:var(--color-text-soft) !important;text-align:center !important;
@@ -384,7 +399,8 @@ html[data-theme="dark"] .countdown{background:linear-gradient(180deg,rgba(30,42,
 html[data-theme="dark"] .countdown .cd-cell{background:#1a2648;border-color:#2e3d6e;box-shadow:none}
 html[data-theme="dark"] .countdown.arrived{background:linear-gradient(180deg,rgba(80,64,30,.5),rgba(19,28,58,0));border-color:#8a6e3a}
 html[data-theme="dark"] .fws{background:linear-gradient(180deg,rgba(30,42,84,.55),rgba(19,28,58,0))}
-html[data-theme="dark"] .fws.on-all{background:linear-gradient(180deg,rgba(80,64,30,.5),rgba(19,28,58,0))}
+html[data-theme="dark"] .fws.on-all{background:linear-gradient(180deg,rgba(80,64,30,.5),rgba(19,28,58,0));border-color:#8a6e3a}
+html[data-theme="dark"] .fw-dots span{background:#263256}
 html[data-theme="dark"] .footer-brand .b-txt b{color:#eef2ff}
 html[data-theme="dark"] .credit{color:#5f6d95}
 html[data-theme="dark"] .wish-overlay{background:rgba(4,7,20,.66)}
