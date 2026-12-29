@@ -8,11 +8,105 @@
 
   function later(fn,ms){return setTimeout(fn,ms);}
 
+  /* ===== 粒子烟花引擎（全屏 canvas 与卡片内夜空共用一套造型） =====
+     造型：牡丹（peony）/ 圆环（ring）/ 垂柳（willow）/ 心形（heart）/ 五角星（star）/ 双色环（double） */
+  function shapeVel(type,a,i,n,k){
+    var u=i/n;
+    if(type==='ring')return [Math.cos(a)*2.9,Math.sin(a)*2.9];
+    if(type==='double')return [Math.cos(a)*(u<.5?3.3:1.9),Math.sin(a)*(u<.5?3.3:1.9)];
+    if(type==='willow')return [Math.cos(a)*(.9+Math.random()*1.2),Math.sin(a)*(.9+Math.random()*1.2)];
+    if(type==='heart'){
+      var t=Math.PI*2*u;
+      var hx=16*Math.pow(Math.sin(t),3);
+      var hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+      return [hx*.2*k,hy*.2*k];
+    }
+    if(type==='star'){
+      var ang=-Math.PI/2+Math.PI*2*u;
+      var rad=(i%2===0?3.4:1.5)*k;
+      return [Math.cos(ang)*rad,Math.sin(ang)*rad];
+    }
+    /* peony：均匀球状炸开，带一点随机 */
+    var sp=(1.6+Math.random()*2.5)*k;
+    return [Math.cos(a)*sp,Math.sin(a)*sp];
+  }
+  function makeBurst(list,x,y,color,type,k){
+    var n=type==='star'?76:(type==='ring'?72:(type==='heart'?86:108));
+    if(type==='double')n=92;
+    if(type==='willow')n=96;
+    for(var i=0;i<n;i++){
+      var a=Math.PI*2*i/n+(Math.random()-.5)*.08;
+      var v=shapeVel(type,a,i,n,k);
+      var c=color;
+      if(type==='double')c=i%2===0?color:'#fff4d6';
+      if(type==='heart')c=i%3===0?'#fff0f4':color;
+      if(type==='willow')c=Math.random()<.4?'#fff3c4':color;
+      list.push({
+        x:x,y:y,px:x,py:y,
+        vx:v[0],vy:v[1],
+        r:.9+Math.random()*1.5,
+        life:1,
+        decay:type==='willow'?.006+Math.random()*.004:.011+Math.random()*.011,
+        drag:type==='willow'?.988:.978,
+        grav:type==='willow'?.052:.038,
+        color:c,
+        tw:Math.random()*Math.PI*2,
+        crackle:type==='willow'||Math.random()<.12
+      });
+    }
+  }
+  /* 粒子推进 + 绘制：先画柔和拖尾，再画亮芯，用 lighter 叠加出“发光” */
+  function stepParticles(g,list,flashes,w,h){
+    g.lineCap='round';
+    for(var fi=flashes.length-1;fi>=0;fi--){
+      var f=flashes[fi];
+      f.life-=.075;
+      if(f.life<=0){flashes.splice(fi,1);continue;}
+      var rad=f.r*(1.2-f.life*.5);
+      var grad=g.createRadialGradient(f.x,f.y,0,f.x,f.y,rad);
+      grad.addColorStop(0,'rgba(255,250,235,'+(f.life*.9)+')');
+      grad.addColorStop(.35,f.color);
+      grad.addColorStop(1,'rgba(0,0,0,0)');
+      g.globalAlpha=f.life*.55;
+      g.fillStyle=grad;
+      g.beginPath();g.arc(f.x,f.y,rad,0,Math.PI*2);g.fill();
+      g.globalAlpha=1;
+    }
+    for(var i=list.length-1;i>=0;i--){
+      var s=list[i];
+      s.px=s.x;s.py=s.y;
+      s.vx*=s.drag;s.vy=s.vy*s.drag+s.grav;
+      s.x+=s.vx;s.y+=s.vy;
+      s.life-=s.decay;
+      if(s.life<=0 || s.y>h+40 || s.x<-40 || s.x>w+40){list.splice(i,1);continue;}
+      var tw=.65+.35*Math.sin(s.tw+=.22);
+      var alpha=Math.max(s.life,0)*tw;
+      /* 拖尾：沿速度反方向拉长几帧，再罩一层宽光晕 */
+      var tx=s.x-s.vx*3.4, ty=s.y-s.vy*3.4;
+      g.strokeStyle=s.color;
+      g.globalAlpha=alpha*.18;
+      g.lineWidth=s.r*3.4;
+      g.beginPath();g.moveTo(tx,ty);g.lineTo(s.x,s.y);g.stroke();
+      g.globalAlpha=alpha;
+      g.lineWidth=s.r*1.25;
+      g.beginPath();g.moveTo(tx,ty);g.lineTo(s.x,s.y);g.stroke();
+      g.fillStyle='#fffdf4';
+      g.beginPath();g.arc(s.x,s.y,s.r*.78,0,Math.PI*2);g.fill();
+      if(s.crackle && s.life<.35){
+        g.fillStyle=s.color;
+        g.globalAlpha=Math.max(s.life*2,0)*tw;
+        g.beginPath();g.arc(s.x+(Math.random()-.5)*6,s.y+(Math.random()-.5)*6,s.r*.5,0,Math.PI*2);g.fill();
+      }
+      g.globalAlpha=1;
+    }
+  }
+
   /* ===== Canvas 特效：常年星屑 + 烟花 ===== */
   var canvas=document.getElementById('fx');
   var ctx=canvas.getContext('2d');
   var dust=[];
   var sparkles=[];              /* 烟花炸开后的粒子 */
+  var flashes=[];               /* 炸开瞬间的闪光 */
   var lit=false;                /* 点击“点亮新年”后为 true */
   var partyUntil=0;             /* 庆祝期间自动放烟花 */
 
@@ -38,26 +132,38 @@
   window.addEventListener('resize',fitCanvas);
   fitCanvas();
 
-  function launchFireworkAt(x,y,color){
-    var count=48+Math.floor(Math.random()*26);
-    for(var i=0;i<count;i++){
-      var a=Math.PI*2*i/count+Math.random()*.25;
-      var sp=1.1+Math.random()*3.6;
-      sparkles.push({
-        x:x,y:y,
-        vx:Math.cos(a)*sp,
-        vy:Math.sin(a)*sp,
-        r:.9+Math.random()*1.8,
-        life:1,
-        decay:.011+Math.random()*.012,
-        color:color
-      });
-    }
+  function launchFireworkAt(x,y,color,type){
+    type=type||['peony','peony','ring','willow','heart','star','double'][Math.floor(Math.random()*7)];
+    var k=Math.min(1.25,Math.max(.72,Math.min(window.innerWidth,window.innerHeight)/620));
+    makeBurst(sparkles,x,y,color,type,k);
+    flashes.push({x:x,y:y,r:(type==='willow'?64:82)*k,life:1,color:color});
+    /* 余韵：稍后补一圈细碎白星 */
+    later(function(){
+      for(var i=0;i<14;i++){
+        var a=Math.random()*Math.PI*2,sp=.4+Math.random()*1.4;
+        sparkles.push({
+          x:x,y:y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
+          r:.6+Math.random()*.9,life:.8,decay:.02,color:'#fff6dc',
+          drag:.975,grav:.03,tw:0,crackle:false
+        });
+      }
+    },420);
   }
   function launchFirework(){
     var x=canvas.width*(.12+Math.random()*.76);
-    var y=canvas.height*(.16+Math.random()*.32);
-    launchFireworkAt(x,y,FIRE_COLORS[Math.floor(Math.random()*FIRE_COLORS.length)]);
+    var y=canvas.height*(.12+Math.random()*.36);
+    var color=FIRE_COLORS[Math.floor(Math.random()*FIRE_COLORS.length)];
+    var type=['peony','peony','ring','willow','heart','star','double'][Math.floor(Math.random()*7)];
+    launchFireworkAt(x,y,type==='willow'?'#ffcf6e':color,type);
+    /* 偶尔连发两朵，更热闹 */
+    if(Math.random()<.28){
+      later(function(){
+        launchFireworkAt(
+          canvas.width*(.12+Math.random()*.76),
+          canvas.height*(.1+Math.random()*.34),
+          FIRE_COLORS[Math.floor(Math.random()*FIRE_COLORS.length)],'peony');
+      },220);
+    }
   }
 
   function step(){
@@ -85,21 +191,10 @@
       ctx.fill();
     }
 
-    /* 烟花粒子 */
-    for(var j=0;j<sparkles.length;j++){
-      var s=sparkles[j];
-      s.x+=s.vx;s.y+=s.vy;
-      s.vx*=.982;s.vy=s.vy*.982+.032;
-      s.life-=s.decay;
-      if(s.life<=0)continue;
-      ctx.beginPath();
-      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-      ctx.fillStyle=s.color;
-      ctx.globalAlpha=Math.max(s.life,0);
-      ctx.fill();
-      ctx.globalAlpha=1;
-    }
-    sparkles=sparkles.filter(function(s){return s.life>0;});
+    /* 烟花粒子：发光叠加 */
+    ctx.globalCompositeOperation='lighter';
+    stepParticles(ctx,sparkles,flashes,canvas.width,canvas.height);
+    ctx.globalCompositeOperation='source-over';
 
     requestAnimationFrame(step);
   }
@@ -111,7 +206,7 @@
     if(fireTimer)return;
     fireTimer=setInterval(function(){
       if(lit || Date.now()<partyUntil)launchFirework();
-    },560);
+    },430);
   }
 
   /* ===== 逐字点亮祝福语 ===== */
@@ -158,41 +253,91 @@
   tickCountdown();
   setInterval(tickCountdown,1000);
 
-  /* ===== 点亮烟花：九朵烟花，点亮新一年 ===== */
-  var FW_POS=[[16,28],[37,18],[60,16],[83,28],[25,52],[50,44],[75,52],[37,74],[64,76]];
+/* ===== 点亮烟花：点夜空，放九朵烟花，点亮新一年 ===== */
   var FW_COLORS=['#ffd77a','#8fd6ff','#ff9d9d','#b7a6ff','#8ff0d0','#ffb3c1','#ffc978','#7fb8ff','#ffe38f'];
-  var TOTAL=FW_POS.length;
+  var FW_TYPES=['peony','ring','heart','star','willow','double','peony','ring','double'];
+  var TOTAL=FW_COLORS.length;
   var fwScene=document.getElementById('fwScene');
+  var fwCanvas=document.getElementById('fwCanvas');
+  var fwCtx=fwCanvas.getContext('2d');
   var fwCount=document.getElementById('fwCount');
   var fwTip=document.getElementById('fwTip');
+  var fwHint=document.getElementById('fwHint');
+  var fwDots=document.getElementById('fwDots');
   var fwFill=document.getElementById('fwFill');
-  var fwBtns=[];
+  var fwDotsEls=[];
   var fwOn=0;
   var fwAllLit=false;
+  var fwW=320,fwH=200,fwDpr=1;
+  var frontParticles=[],frontFlashes=[];
+  var fwTimer=null;
 
-  function fwSvg(){
-    var s='<svg viewBox="-38 -38 76 76" aria-hidden="true"><g>';
-    for(var i=0;i<10;i++){
-      s+='<line class="ray" x1="0" y1="-5" x2="0" y2="-26" transform="rotate('+(i*36)+')"/>';
-      s+='<circle class="dot" cx="0" cy="-31" r="2.1" transform="rotate('+(i*36)+')"/>';
-    }
-    s+='<circle class="core" r="2.6"/></g></svg>';
-    return s;
-  }
-
-  FW_POS.forEach(function(pos,i){
-    var b=document.createElement('button');
-    b.type='button';
-    b.className='fw-btn';
-    b.setAttribute('aria-label','点亮第 '+(i+1)+' 朵烟花');
-    b.setAttribute('aria-pressed','false');
-    b.style.left=pos[0]+'%';
-    b.style.top=pos[1]+'%';
-    b.style.setProperty('--c',FW_COLORS[i]);
-    b.innerHTML=fwSvg();
-    fwScene.appendChild(b);
-    fwBtns.push(b);
+  /* 九颗进度星点 */
+  FW_COLORS.forEach(function(c){
+    var dot=document.createElement('span');
+    dot.style.setProperty('--dot-c',c);
+    fwDots.appendChild(dot);
+    fwDotsEls.push(dot);
   });
+
+  function sizeFwCanvas(){
+    var r=fwCanvas.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    fwDpr=Math.min(window.devicePixelRatio||1,2);
+    fwCanvas.width=Math.round(r.width*fwDpr);
+    fwCanvas.height=Math.round(r.height*fwDpr);
+    fwCtx.setTransform(fwDpr,0,0,fwDpr,0,0);
+    fwW=r.width;fwH=r.height;
+  }
+  window.addEventListener('resize',sizeFwCanvas);
+  sizeFwCanvas();
+  later(sizeFwCanvas,120);
+
+  /* 夜空舞台里的烟花循环 */
+  function fwStageLoop(){
+    fwCtx.clearRect(0,0,fwW,fwH);
+    fwCtx.globalCompositeOperation='lighter';
+    stepParticles(fwCtx,frontParticles,frontFlashes,fwW,fwH);
+    fwCtx.globalCompositeOperation='source-over';
+    requestAnimationFrame(fwStageLoop);
+  }
+  requestAnimationFrame(fwStageLoop);
+
+  /* 音效：一声“砰”的礼花声（首次点击时才创建 AudioContext） */
+  var sfxCtx=null,noiseBuf=null;
+  function boomSound(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      if(!sfxCtx){
+        sfxCtx=new AC();
+        noiseBuf=sfxCtx.createBuffer(1,Math.floor(sfxCtx.sampleRate*.5),sfxCtx.sampleRate);
+        var data=noiseBuf.getChannelData(0);
+        for(var i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+      }
+      if(sfxCtx.state==='suspended')sfxCtx.resume();
+      var t=sfxCtx.currentTime;
+      /* 低沉的“咚” */
+      var osc=sfxCtx.createOscillator(),og=sfxCtx.createGain();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(150,t);
+      osc.frequency.exponentialRampToValueAtTime(48,t+.22);
+      og.gain.setValueAtTime(.22,t);
+      og.gain.exponentialRampToValueAtTime(.001,t+.3);
+      osc.connect(og);og.connect(sfxCtx.destination);
+      osc.start(t);osc.stop(t+.32);
+      /* 细碎爆裂声 */
+      var src=sfxCtx.createBufferSource(),flt=sfxCtx.createBiquadFilter(),ng=sfxCtx.createGain();
+      src.buffer=noiseBuf;
+      flt.type='lowpass';
+      flt.frequency.setValueAtTime(2600,t);
+      flt.frequency.exponentialRampToValueAtTime(260,t+.38);
+      ng.gain.setValueAtTime(.16,t);
+      ng.gain.exponentialRampToValueAtTime(.001,t+.42);
+      src.connect(flt);flt.connect(ng);ng.connect(sfxCtx.destination);
+      src.start(t);src.stop(t+.45);
+    }catch(e){}
+  }
 
   function updateFwText(){
     if(fwOn>=TOTAL){
@@ -203,42 +348,98 @@
       fwCount.textContent='已点 '+fwOn+' / '+TOTAL+' 朵';
     }
   }
-  function lightFw(b,quiet){
-    if(b.classList.contains('on'))return;
-    b.classList.add('on');
-    b.classList.add('igniting');
-    b.setAttribute('aria-pressed','true');
-    later(function(){b.classList.remove('igniting');},600);
+
+  function fireInStage(x,y,color,type){
+    var k=Math.max(.82,fwW/360);
+    makeBurst(frontParticles,x,y,color,type,k);
+    frontFlashes.push({x:x,y:y,r:(type==='willow'?46:58)*k,life:1,color:color});
+  }
+
+  /* 在夜空里放一朵，并记一朵进度 */
+  function lightFw(x,y,quiet){
+    if(fwAllLit)return;
+    var idx=fwOn%TOTAL;
+    var color=FW_COLORS[idx];
+    var type=FW_TYPES[idx];
+    fireInStage(x,y,color,type);
+    if(!quiet)boomSound();
     fwOn++;
+    fwDotsEls[idx].classList.add('on');
+    fwHint.classList.add('gone');
     updateFwText();
-    if(!quiet){
-      var r=b.getBoundingClientRect();
-      launchFireworkAt(r.left+r.width/2,r.top+r.height/2,b.style.getPropertyValue('--c'));
-    }
-    if(fwOn===TOTAL && !fwAllLit){
+    if(fwOn>=TOTAL){
       fwAllLit=true;
-      partyUntil=Date.now()+8000;
+      fwScene.classList.add('on-all');
+      partyUntil=Date.now()+11000;
       startFireworks();
-      later(celebrateNewYear,450);
+      /* 舞台连续齐放一小阵 */
+      var start=Date.now();
+      if(fwTimer)clearInterval(fwTimer);
+      fwTimer=setInterval(function(){
+        if(Date.now()-start>7000 || Date.now()>=partyUntil){clearInterval(fwTimer);fwTimer=null;return;}
+        fireInStage(
+          fwW*(.12+Math.random()*.76),
+          fwH*(.12+Math.random()*.5),
+          FW_COLORS[Math.floor(Math.random()*TOTAL)],
+          ['peony','ring','heart','star','willow','double'][Math.floor(Math.random()*6)]
+        );
+      },260);
+      later(celebrateNewYear,420);
     }
   }
+
+  /* 无人点击时，夜空里也偶尔自己绽开一朵小烟花，不计数 */
+  setInterval(function(){
+    if(fwAllLit || document.hidden)return;
+    fireInStage(
+      fwW*(.15+Math.random()*.7),
+      fwH*(.16+Math.random()*.42),
+      FW_COLORS[Math.floor(Math.random()*TOTAL)],
+      ['peony','ring','star'][Math.floor(Math.random()*3)]
+    );
+  },2300);
+
   fwScene.addEventListener('click',function(e){
-    var b=e.target.closest('.fw-btn');
-    if(b)lightFw(b);
+    if(fwAllLit)return;
+    var r=fwScene.getBoundingClientRect();
+    var x=Math.max(24,Math.min(fwW-24,e.clientX-r.left));
+    var y=Math.max(26,Math.min(fwH*.78,e.clientY-r.top));
+    lightFw(x,y,false);
   });
+
   fwFill.addEventListener('click',function(){
     if(fwAllLit)return;
     fwFill.disabled=true;
-    var rest=fwBtns.filter(function(b){return !b.classList.contains('on');});
-    rest.forEach(function(b,i){later(function(){lightFw(b);},i*140);});
+    var seq=0;
+    var total=TOTAL-fwOn;
+    (function next(){
+      if(seq>=total)return;
+      var x=fwW*(.14+Math.random()*.72);
+      var y=fwH*(.14+Math.random()*.5);
+      lightFw(x,y,seq===0?false:true);
+      seq++;
+      if(seq===1)boomSound();
+      later(next,300);
+    })();
   });
+
   function celebrateNewYear(){
-    fwScene.classList.add('on-all');
     document.querySelector('.fws').classList.add('on-all');
     showOverlay('🎆 2027 · 新年快乐 🎆');
+    /* 屏幕再齐放几朵大烟花 */
+    [0,260,560].forEach(function(delay,i){
+      later(function(){
+        launchFireworkAt(
+          window.innerWidth*(.2+.3*i),
+          window.innerHeight*(.22+.06*(i%2)),
+          FIRE_COLORS[i*3%TOTAL],
+          ['peony','double','heart'][i]
+        );
+      },delay);
+    });
     bloomAt(window.innerWidth/2,window.innerHeight/2);
     releaseWishes(9);
-    rainFalling(['🎆','✨','🎉','⭐'],26);
+    rainFalling(['🎆','✨','🎉','⭐','🥂'],34);
   }
 
   /* ===== 飘落物 ===== */
