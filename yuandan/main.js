@@ -789,7 +789,8 @@
   });
 
   /* ===== 背景音乐：一点（Muyoi / Pezzi）—— 网易云音乐官方外链播放器 =====
-     点击时才创建 iframe，平时不加载任何资源；播放器在独立 iframe 里运行，不占主线程，烟花照常 60fps。 */
+     靠右吸附的小标签，点击展开面板；点「播放」才创建 iframe，平时不加载任何资源；
+     播放器在独立 iframe 里运行，不占主线程，烟花照常 60fps。 */
   var BGM_SONG_ID='2641867659';
   var bgmBtn=document.getElementById('bgmBtn');
   var bgmSlot=document.getElementById('bgmSlot');
@@ -827,6 +828,18 @@
       if(bgmFrame)stopBgm();else startBgm();
     });
   }
+
+  /* 靠右吸附的小标签：点开才展开播放器面板，点 › 收起（收起不打断播放） */
+  var bgmDock=document.getElementById('bgm');
+  var bgmTab=document.getElementById('bgmTab');
+  var bgmClose=document.getElementById('bgmClose');
+  function setBgmOpen(open){
+    if(!bgmDock)return;
+    bgmDock.classList.toggle('open',open);
+    if(bgmTab)bgmTab.setAttribute('aria-expanded',open?'true':'false');
+  }
+  if(bgmTab)bgmTab.addEventListener('click',function(){setBgmOpen(true);});
+  if(bgmClose)bgmClose.addEventListener('click',function(){setBgmOpen(false);});
 
   /* ===== 深色 / 浅色主题切换 =====
      与 laixinquan.github.io 共用 localStorage 的 hst-theme，同源下主题设置互通；
