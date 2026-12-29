@@ -422,3 +422,32 @@ html[data-theme="dark"] .wish-dialog .actions .skip{background:#243360;color:#c9
   .theme-switch{width:84px;height:35px}
   .theme-canvas{transform:scale(0.3818)}
 }
+
+/* ===== 背景音乐：一点（网易云音乐外链，点击才加载 iframe） ===== */
+.bgm{
+  margin:4px 2% 22px;
+  padding:10px 12px;
+  border:1px solid var(--color-line);
+  border-radius:12px;
+  background:linear-gradient(180deg,rgba(240,244,255,.75),rgba(255,255,255,0));
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.bgm-info{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.bgm-note{font-size:15px;line-height:1}
+.bgm-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.bgm-text b{font-size:13px;color:var(--color-text-body);font-weight:bold}
+.bgm-text i{font-style:normal;font-size:11px;color:var(--color-text-soft)}
+.bgm-btn{
+  flex:none;border:none;cursor:pointer;
+  height:30px;padding:0 14px;border-radius:999px;
+  background:var(--color-primary);color:#fff;
+  font-size:12.5px;font-family:inherit;letter-spacing:.04em;
+  transition:filter .2s,transform .15s;
+}
+.bgm-btn:hover{filter:brightness(1.08)}
+.bgm-btn:active{transform:scale(.96)}
+.bgm-slot{display:none;width:100%}
+.bgm-slot.show{display:block}
+.bgm-frame{display:block;width:100%;max-width:340px;height:66px;margin:2px auto 0;border:0;border-radius:8px}
+html[data-theme="dark"] .bgm{background:linear-gradient(180deg,rgba(30,42,84,.55),rgba(19,28,58,0))}
+html[data-theme="dark"] .bgm-btn{color:#0a1028;font-weight:bold}
