@@ -25,6 +25,23 @@
   </div>
 </div>
 
+<!-- 背景音乐：靠右吸附的小标签，点开才出现网易云外链播放器 -->
+<div class="bgm-dock" id="bgm" aria-label="背景音乐：一点 - Muyoi / Pezzi">
+  <button class="bgm-tab" id="bgmTab" type="button" aria-expanded="false" aria-controls="bgmPanel">
+    <span class="bgm-tab-ico" aria-hidden="true">🎵</span>
+    <span class="bgm-tab-txt">一点</span>
+  </button>
+  <div class="bgm-panel" id="bgmPanel">
+    <div class="bgm-head">
+      <span class="bgm-note" aria-hidden="true">🎵</span>
+      <span class="bgm-text"><b>一点</b><i>Muyoi / Pezzi</i></span>
+      <button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false">▶ 播放</button>
+      <button class="bgm-close" id="bgmClose" type="button" aria-label="收起音乐">›</button>
+    </div>
+    <div class="bgm-slot" id="bgmSlot"></div>
+  </div>
+</div>
+
 <div class="card">
   <!-- ===== 顶部横幅：跨年午夜（纯 SVG） ===== -->
   <div class="banner">
@@ -226,16 +243,6 @@
       <p class="fws-tip" id="fwTip">点一点夜空，让它在新年夜空中绽放。</p>
       <button class="fws-fill" id="fwFill" type="button">🎆 替我点亮九朵烟花</button>
     </section>
-
-    <!-- ===== 背景音乐：网易云音乐官方外链播放器（点击才加载，平时零开销） ===== -->
-    <div class="bgm" id="bgm">
-      <div class="bgm-info">
-        <span class="bgm-note" aria-hidden="true">🎵</span>
-        <span class="bgm-text"><b>一点</b><i>Muyoi / Pezzi</i></span>
-      </div>
-      <button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false">▶ 播放</button>
-      <div class="bgm-slot" id="bgmSlot"></div>
-    </div>
 
     <button class="btn" id="playBtn" type="button">点亮新年</button>
   </div>
