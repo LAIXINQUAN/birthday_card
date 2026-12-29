@@ -25,6 +25,17 @@ https://laixinquan.github.io/birthday_card/xinchun/
 - 右上角太阳/月亮滑块一键切换深浅色（与 laixinquan.github.io 共用 localStorage 的 `hst-theme`）
 - 金粉 canvas、星屑拖尾、移动端适配
 
+## 元旦贺卡（yuandan/）
+https://laixinquan.github.io/birthday_card/yuandan/
+
+面向所有人的 New Year 祝福页（不绑定任何名字，不加 `#名字` 参数）：
+- 跨年午夜横幅（星空、烟花、零点时钟、城市灯火，Happy New Year · 2027.01.01）
+- 跨年倒数：实时倒计到 2027-01-01 00:00，零点后自动变成「2027 已到，新年快乐！」
+- 点亮烟花：夜空里九朵烟花，点一朵亮一朵并放真实粒子烟花，九朵全亮「满堂彩」
+- 「点亮新年」：Web Audio 合成原创三拍子《Happy New Year》（钟琴 + 低音和弦 + 零点四声钟），飘落 🎆✨🎉 与放飞许愿星光
+- 右上角太阳/月亮滑块一键切换深浅色（白昼蓝 / 跨年午夜），与 laixinquan.github.io 共用 `hst-theme`
+- 星屑 canvas、星屑拖尾、移动端适配
+
 ## 定制祝福对象的名字
 在链接后加 `#名字` 或 `?name=名字`：
 - https://laixinquan.github.io/birthday_card/#小明
