@@ -96,12 +96,22 @@
         <circle cx="300" cy="66" r="1" opacity=".45"/>
       </g>
 
-      <!-- 烟花 -->
-      <use href="#fw" transform="translate(140,148) scale(.92)" stroke="#ffd77a" fill="#ffd77a" stroke-width="2" stroke-linecap="round" opacity=".92"/>
-      <use href="#fw" transform="translate(472,128) scale(.85)" stroke="#8fd6ff" fill="#8fd6ff" stroke-width="2" stroke-linecap="round" opacity=".88"/>
-      <use href="#fw" transform="translate(566,108) scale(.5)" stroke="#ffb3c1" fill="#ffb3c1" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
-      <use href="#fw" transform="translate(52,160) scale(.5)" stroke="#b7a6ff" fill="#b7a6ff" stroke-width="2.6" stroke-linecap="round" opacity=".78"/>
-      <use href="#fw" transform="translate(392,40) scale(.42)" stroke="#ffe6ad" fill="#ffe6ad" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <!-- 烟花（缓慢呼吸、旋转，像在夜空中一朵朵绽开） -->
+      <g class="fw-pulse" style="animation-delay:0s">
+        <use href="#fw" transform="translate(140,148) scale(.92)" stroke="#ffd77a" fill="#ffd77a" stroke-width="2" stroke-linecap="round" opacity=".92"/>
+      </g>
+      <g class="fw-pulse" style="animation-delay:-1.3s">
+        <use href="#fw" transform="translate(472,128) scale(.85)" stroke="#8fd6ff" fill="#8fd6ff" stroke-width="2" stroke-linecap="round" opacity=".88"/>
+      </g>
+      <g class="fw-pulse" style="animation-delay:-2.1s">
+        <use href="#fw" transform="translate(566,108) scale(.5)" stroke="#ffb3c1" fill="#ffb3c1" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <g class="fw-pulse" style="animation-delay:-.7s">
+        <use href="#fw" transform="translate(52,160) scale(.5)" stroke="#b7a6ff" fill="#b7a6ff" stroke-width="2.6" stroke-linecap="round" opacity=".78"/>
+      </g>
+      <g class="fw-pulse" style="animation-delay:-2.8s">
+        <use href="#fw" transform="translate(392,40) scale(.42)" stroke="#ffe6ad" fill="#ffe6ad" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      </g>
 
       <!-- 月牙 -->
       <circle cx="488" cy="40" r="46" fill="url(#moonGlow)"/>
@@ -186,14 +196,14 @@
       </span>
     </div>
 
-    <!-- ===== 点亮烟花：九朵烟花，点亮新一年 ===== -->
+    <!-- ===== 点亮烟花：点夜空，放九朵烟花，点亮新一年 ===== -->
     <section class="fws" aria-label="点亮烟花">
       <div class="fws-head">
         <span class="fws-title">点亮烟花</span>
         <span class="fws-count" id="fwCount">已点 0 / 9 朵</span>
       </div>
-      <p class="fws-desc">新年前夜，点亮夜空里的九朵烟花：九朵全亮，2027 就热热闹闹地来了。</p>
-      <div class="fw-scene" id="fwScene">
+      <p class="fws-desc">点一下夜空，就为你炸开一朵烟花。放满九朵，2027 就热热闹闹地来了。</p>
+      <div class="fw-scene" id="fwScene" role="application" aria-label="夜空烟花舞台，点击或轻触夜空放烟花">
         <svg class="fw-bg" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
           <g fill="#fff">
             <circle cx="18" cy="18" r="1.1" opacity=".7"/>
@@ -209,9 +219,12 @@
           </g>
           <path d="M0 186 Q 40 172 80 182 T 160 178 T 240 184 T 320 176 L320 200 L0 200 Z" fill="#0a1028" opacity=".55"/>
         </svg>
+        <canvas class="fw-canvas" id="fwCanvas" aria-hidden="true"></canvas>
+        <span class="fw-hint" id="fwHint">👆 点一点夜空</span>
       </div>
-      <p class="fws-tip" id="fwTip">点一点烟花，让它在新年夜空中绽放。</p>
-      <button class="fws-fill" id="fwFill" type="button">替我点亮所有烟花</button>
+      <div class="fw-dots" id="fwDots" aria-hidden="true"></div>
+      <p class="fws-tip" id="fwTip">点一点夜空，让它在新年夜空中绽放。</p>
+      <button class="fws-fill" id="fwFill" type="button">🎆 替我点亮九朵烟花</button>
     </section>
 
     <button class="btn" id="playBtn" type="button">点亮新年</button>
