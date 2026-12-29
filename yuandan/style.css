@@ -423,18 +423,43 @@ html[data-theme="dark"] .wish-dialog .actions .skip{background:#243360;color:#c9
   .theme-canvas{transform:scale(0.3818)}
 }
 
-/* ===== 背景音乐：一点（网易云音乐外链，点击才加载 iframe） ===== */
-.bgm{
-  margin:4px 2% 22px;
-  padding:10px 12px;
-  border:1px solid var(--color-line);
-  border-radius:12px;
-  background:linear-gradient(180deg,rgba(240,244,255,.75),rgba(255,255,255,0));
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+/* ===== 背景音乐：靠右吸附的小标签 + 点开才加载的网易云外链播放器 ===== */
+.bgm-dock{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:68;
+  display:flex;align-items:center;justify-content:flex-end;
+  pointer-events:none;
 }
-.bgm-info{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.bgm-tab,.bgm-panel{pointer-events:auto}
+.bgm-tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  width:38px;padding:14px 0;
+  border:1px solid var(--color-line);border-right:none;
+  border-radius:12px 0 0 12px;
+  background:var(--color-card);color:var(--color-text-body);
+  box-shadow:-4px 4px 16px rgba(54,76,150,.16);
+  cursor:pointer;font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s ease,filter .2s ease;
+}
+.bgm-tab:hover{transform:translateX(-3px)}
+.bgm-tab:active{transform:translateX(-1px) scale(.97)}
+.bgm-tab:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.bgm-tab-ico{font-size:15px;line-height:1}
+.bgm-tab-txt{writing-mode:vertical-rl;font-size:12px;letter-spacing:.18em;color:var(--color-text-soft)}
+.bgm-dock.open .bgm-tab{display:none}
+.bgm-panel{
+  display:none;width:min(92vw,372px);
+  padding:10px 10px 12px;
+  border:1px solid var(--color-line);border-right:none;
+  border-radius:14px 0 0 14px;
+  background:var(--color-card);
+  box-shadow:-8px 8px 26px rgba(54,76,150,.22);
+}
+.bgm-dock.open .bgm-panel{display:block;animation:bgmIn .28s ease}
+@keyframes bgmIn{from{transform:translateX(18px);opacity:0}to{transform:none;opacity:1}}
+.bgm-head{display:flex;align-items:center;gap:8px}
 .bgm-note{font-size:15px;line-height:1}
-.bgm-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.bgm-text{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
 .bgm-text b{font-size:13px;color:var(--color-text-body);font-weight:bold}
 .bgm-text i{font-style:normal;font-size:11px;color:var(--color-text-soft)}
 .bgm-btn{
@@ -446,8 +471,22 @@ html[data-theme="dark"] .wish-dialog .actions .skip{background:#243360;color:#c9
 }
 .bgm-btn:hover{filter:brightness(1.08)}
 .bgm-btn:active{transform:scale(.96)}
+.bgm-close{
+  flex:none;border:none;background:none;cursor:pointer;
+  width:26px;height:26px;border-radius:50%;
+  font-size:20px;line-height:1;color:var(--color-text-soft);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,color .2s;
+}
+.bgm-close:hover{background:rgba(127,137,166,.16);color:var(--color-text-body)}
 .bgm-slot{display:none;width:100%}
 .bgm-slot.show{display:block}
-.bgm-frame{display:block;width:100%;max-width:340px;height:66px;margin:2px auto 0;border:0;border-radius:8px}
-html[data-theme="dark"] .bgm{background:linear-gradient(180deg,rgba(30,42,84,.55),rgba(19,28,58,0))}
+.bgm-frame{display:block;width:100%;max-width:340px;height:66px;margin:8px auto 0;border:0;border-radius:8px}
+html[data-theme="dark"] .bgm-tab,
+html[data-theme="dark"] .bgm-panel{box-shadow:-8px 8px 26px rgba(0,0,0,.5)}
 html[data-theme="dark"] .bgm-btn{color:#0a1028;font-weight:bold}
+@media (max-width:860px){
+  .bgm-dock{top:40%}
+  .bgm-tab{width:34px;padding:12px 0}
+  .bgm-panel{width:min(90vw,340px)}
+}
