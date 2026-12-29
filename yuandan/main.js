@@ -788,44 +788,51 @@
     },totalMs);
   });
 
-  /* ===== 背景音乐：一点（Muyoi / Pezzi）—— 网易云音乐官方外链播放器 =====
-     靠右吸附的小标签，点击展开面板；点「播放」才创建 iframe，平时不加载任何资源；
-     播放器在独立 iframe 里运行，不占主线程，烟花照常 60fps。 */
-  var BGM_SONG_ID='2641867659';
+  /* ===== 背景音乐：一点（Muyoi / Pezzi） =====
+     网易云外链播放器对会员曲目在不登录时会一直停在 00:00 不出声，
+     所以改为直接播同目录下的 yidian.mp3；找不到文件时显示提示与官方收听链接。
+     原生 <audio> 不占主线程，烟花照常 60fps。 */
+  var BGM_FILE='yidian.mp3';
   var bgmBtn=document.getElementById('bgmBtn');
-  var bgmSlot=document.getElementById('bgmSlot');
-  var bgmFrame=null;
+  var bgmTip=document.getElementById('bgmTip');
+  var bgmAudio=null;
   var bgmPlaying=false;
 
+  function setBgmBtn(on,label){
+    bgmPlaying=on;
+    if(!bgmBtn)return;
+    bgmBtn.textContent=label||(on?'⏸ 暂停':'▶ 播放');
+    bgmBtn.setAttribute('aria-pressed',on?'true':'false');
+  }
+  function bgmFail(){
+    setBgmBtn(false);
+    if(bgmTip)bgmTip.classList.add('show');
+  }
   function stopBgm(){
-    if(bgmFrame){bgmFrame.remove();bgmFrame=null;}
-    bgmPlaying=false;
-    if(bgmBtn){
-      bgmBtn.textContent='▶ 播放';
-      bgmBtn.setAttribute('aria-pressed','false');
-    }
-    if(bgmSlot)bgmSlot.classList.remove('show');
+    if(bgmAudio)bgmAudio.pause();
+    setBgmBtn(false);
   }
   function startBgm(){
-    if(bgmFrame||!bgmSlot)return;
-    bgmFrame=document.createElement('iframe');
-    bgmFrame.className='bgm-frame';
-    bgmFrame.title='一点 - Muyoi / Pezzi';
-    bgmFrame.src='https://music.163.com/outchain/player?type=2&id='+BGM_SONG_ID+'&auto=1&height=66';
-    bgmFrame.height='66';
-    bgmFrame.setAttribute('allow','autoplay; encrypted-media');
-    bgmSlot.appendChild(bgmFrame);
-    bgmSlot.classList.add('show');
-    bgmPlaying=true;
-    if(bgmBtn){
-      bgmBtn.textContent='⏸ 暂停';
-      bgmBtn.setAttribute('aria-pressed','true');
+    if(!bgmAudio){
+      bgmAudio=new Audio(BGM_FILE);
+      bgmAudio.preload='auto';
+      bgmAudio.addEventListener('ended',function(){setBgmBtn(false);});
+      bgmAudio.addEventListener('error',bgmFail);
+    }
+    if(bgmTip)bgmTip.classList.remove('show');
+    setBgmBtn(true,'⏳ 加载中…');
+    var pr;
+    try{pr=bgmAudio.play();}catch(e){bgmFail();return;}
+    if(pr&&pr.then){
+      pr.then(function(){setBgmBtn(true);}).catch(bgmFail);
+    }else{
+      setBgmBtn(true);
     }
     if(playing)stopSynth();
   }
   if(bgmBtn){
     bgmBtn.addEventListener('click',function(){
-      if(bgmFrame)stopBgm();else startBgm();
+      if(bgmPlaying)stopBgm();else startBgm();
     });
   }
 
