@@ -423,7 +423,7 @@ html[data-theme="dark"] .wish-dialog .actions .skip{background:#243360;color:#c9
   .theme-canvas{transform:scale(0.3818)}
 }
 
-/* ===== 背景音乐：靠右吸附的小标签 + 点开才加载的网易云外链播放器 ===== */
+/* ===== 背景音乐：靠右吸附的小标签 + 展开面板（原生 <audio>，点开才加载） ===== */
 .bgm-dock{
   position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:68;
   display:flex;align-items:center;justify-content:flex-end;
@@ -479,9 +479,10 @@ html[data-theme="dark"] .wish-dialog .actions .skip{background:#243360;color:#c9
   transition:background .2s,color .2s;
 }
 .bgm-close:hover{background:rgba(127,137,166,.16);color:var(--color-text-body)}
-.bgm-slot{display:none;width:100%}
-.bgm-slot.show{display:block}
-.bgm-frame{display:block;width:100%;max-width:340px;height:66px;margin:8px auto 0;border:0;border-radius:8px}
+.bgm-tip{display:none;margin:8px 2px 0;font-size:11.5px;line-height:1.6;color:var(--color-text-soft)}
+.bgm-tip.show{display:block}
+.bgm-tip code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;padding:1px 4px;border-radius:4px;background:rgba(127,137,166,.16);color:var(--color-text-body)}
+.bgm-tip a{color:var(--color-primary);text-decoration:underline;text-underline-offset:2px}
 html[data-theme="dark"] .bgm-tab,
 html[data-theme="dark"] .bgm-panel{box-shadow:-8px 8px 26px rgba(0,0,0,.5)}
 html[data-theme="dark"] .bgm-btn{color:#0a1028;font-weight:bold}
