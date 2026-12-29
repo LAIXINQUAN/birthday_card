@@ -96,6 +96,12 @@
     spriteCache[color]=c;
     return c;
   }
+  /* 空闲时预渲染全部颜色贴图，避免第一朵烟花爆开时临时建图卡一帧 */
+  (function warmSprites(){
+    function warm(){FIRE_COLORS.forEach(getSprite);getSprite('#ffffff');}
+    if(window.requestIdleCallback)window.requestIdleCallback(warm,{timeout:1500});
+    else setTimeout(warm,300);
+  })();
   /* 粒子推进 + 绘制：贴图叠加（lighter）出柔和光晕，再拖一个淡淡尾影 */
   function stepParticles(g,list,flashes,w,h){
     for(var fi=flashes.length-1;fi>=0;fi--){
