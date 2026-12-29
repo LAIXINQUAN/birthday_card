@@ -751,6 +751,15 @@
   var playing=false;
   var TEXT_PLAYING='点亮中…';
   var TEXT_REPLAY='再听一遍';
+  var synthCtx=null, synthTimer=null;
+
+  function stopSynth(){
+    if(synthTimer){clearTimeout(synthTimer);synthTimer=null;}
+    if(synthCtx){try{synthCtx.close();}catch(e){} synthCtx=null;}
+    playing=false;
+    btn.textContent=TEXT_REPLAY;
+    lit=false;
+  }
 
   btn.addEventListener('click',function(){
     if(playing)return;
@@ -761,20 +770,63 @@
     startFireworks();
     launchFirework();
 
-    var audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    var totalMs=playMelody(audioCtx);
+    var totalMs;
+    if(bgmPlaying){
+      /* 外链歌曲正在播放时，不再叠一层合成钟声，避免两首音乐打架 */
+      totalMs=6000;
+    }else{
+      synthCtx=new (window.AudioContext||window.webkitAudioContext)();
+      totalMs=playMelody(synthCtx);
+    }
 
     rainFalling(FALLING_CHARS,38);
     showOverlay('🎆 新年快乐 · 2027 🎆');
     later(askWish,2200);
 
-    later(function(){
-      playing=false;
-      btn.textContent=TEXT_REPLAY;
-      audioCtx.close();
-      lit=false;
+    synthTimer=later(function(){
+      stopSynth();
     },totalMs);
   });
+
+  /* ===== 背景音乐：一点（Muyoi / Pezzi）—— 网易云音乐官方外链播放器 =====
+     点击时才创建 iframe，平时不加载任何资源；播放器在独立 iframe 里运行，不占主线程，烟花照常 60fps。 */
+  var BGM_SONG_ID='2641867659';
+  var bgmBtn=document.getElementById('bgmBtn');
+  var bgmSlot=document.getElementById('bgmSlot');
+  var bgmFrame=null;
+  var bgmPlaying=false;
+
+  function stopBgm(){
+    if(bgmFrame){bgmFrame.remove();bgmFrame=null;}
+    bgmPlaying=false;
+    if(bgmBtn){
+      bgmBtn.textContent='▶ 播放';
+      bgmBtn.setAttribute('aria-pressed','false');
+    }
+    if(bgmSlot)bgmSlot.classList.remove('show');
+  }
+  function startBgm(){
+    if(bgmFrame||!bgmSlot)return;
+    bgmFrame=document.createElement('iframe');
+    bgmFrame.className='bgm-frame';
+    bgmFrame.title='一点 - Muyoi / Pezzi';
+    bgmFrame.src='https://music.163.com/outchain/player?type=2&id='+BGM_SONG_ID+'&auto=1&height=66';
+    bgmFrame.height='66';
+    bgmFrame.setAttribute('allow','autoplay; encrypted-media');
+    bgmSlot.appendChild(bgmFrame);
+    bgmSlot.classList.add('show');
+    bgmPlaying=true;
+    if(bgmBtn){
+      bgmBtn.textContent='⏸ 暂停';
+      bgmBtn.setAttribute('aria-pressed','true');
+    }
+    if(playing)stopSynth();
+  }
+  if(bgmBtn){
+    bgmBtn.addEventListener('click',function(){
+      if(bgmFrame)stopBgm();else startBgm();
+    });
+  }
 
   /* ===== 深色 / 浅色主题切换 =====
      与 laixinquan.github.io 共用 localStorage 的 hst-theme，同源下主题设置互通；
